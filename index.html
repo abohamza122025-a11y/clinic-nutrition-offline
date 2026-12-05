@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f4c45"><link rel="apple-touch-icon" href="icon-192.png">
+<title>مساعد عيادة التغذية العلاجية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0f4c45;--gold:#b8944f;--bg:#f4f2ec;--ink:#1d2927;--line:#e3ded2}
+*{box-sizing:border-box}body{margin:0;font-family:Cairo,Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.7}
+header.app{background:linear-gradient(120deg,#0a332f,var(--g));color:#fff;padding:16px 24px;border-bottom:3px solid var(--gold)}
+header.app h1{margin:0;font-size:21px}header.app small{color:#e5d6b3}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+button{font:inherit;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 16px;cursor:pointer;color:var(--ink)}
+button.on,button.pri{background:var(--g);color:#fff;border-color:var(--g)}
+main{max-width:1050px;margin:auto;padding:16px}.tab{display:none}.tab.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 6px 20px #0f4c450d}
+h2{font-size:16px;color:var(--g);margin:0 0 10px}h3{font-size:14px;color:var(--g);margin:12px 0 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+label{display:block;font-weight:600;font-size:13px}
+input,select,textarea{width:100%;font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:#fdfcfa}
+.chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px}.chk label{font-weight:400}.chk input,.drug input[type=checkbox]{width:auto;margin-left:6px}
+.kpi{background:#f8f5ec;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.kpi b{display:block;font-size:20px;color:var(--g)}
+.alert{border-radius:10px;padding:9px 12px;margin:6px 0;background:#fdf3dc;border:1px solid #e8cf8e}.alert.red{background:#fdeaea;border-color:#e9aaaa}
+.drug{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}.drug.no{opacity:.65;background:#f7f5f5}
+.tag{font-size:12px;border-radius:20px;padding:1px 10px;margin-right:6px;font-weight:600}.t-ok{background:#dcefe4;color:#14603a}.t-warn{background:#fdf0cf;color:#7a5a00}.t-no{background:#f8dada;color:#8f1f1f}
+.sheet{background:#fff;max-width:210mm;margin:0 auto 20px;padding:12mm;border:1px solid var(--line);box-shadow:0 10px 30px #0002}
+.phead{border-bottom:3px double var(--gold);padding-bottom:6px;margin-bottom:8px}.phead .top{display:flex;justify-content:space-between;gap:12px}
+.center{font-size:21px;font-weight:800;color:var(--g)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;background:#f8f5ec;border-radius:8px;padding:6px 10px;margin-top:6px}
+[contenteditable]:hover{outline:1px dashed var(--gold)}[contenteditable]{min-width:20px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #cfc8b8;padding:3px 6px;text-align:right;vertical-align:top}th{background:#eef3f1;color:var(--g)}
+tr{break-inside:avoid}ul,ol{margin:4px 0;padding-right:20px}.sign{display:flex;justify-content:space-between;margin-top:30px}
+.scroll{overflow-x:auto}.two{columns:2}@media(max-width:600px){.two{columns:1}}
+#diet{line-height:1.6;font-size:15px}#diet table{font-size:14px}#diet p{margin:5px 0}#diet h3{margin:14px 0 6px;font-size:17px}#diet td,#diet th{padding:7px 8px}
+#diet .week{table-layout:fixed}#diet .week tr>*:first-child{width:11%}#diet .week tr>*:nth-child(3){width:34%}#diet .week tr:nth-child(odd) td{background:#faf8f2}#diet th.day{vertical-align:middle;text-align:center}
+.pb{margin-top:14px;border-bottom:2px solid var(--gold);color:var(--g)}
+@media screen and (max-width:700px){body{font-size:15px}header.app{padding:12px}header.app h1{font-size:17px}nav{flex-wrap:nowrap;overflow-x:auto;padding:8px}nav button{white-space:nowrap}main{padding:8px}.card{padding:12px}
+.grid{grid-template-columns:1fr 1fr}input,select,textarea{font-size:16px}input[type=file]{max-width:100%}.chk{grid-template-columns:1fr}.chk label{padding:4px 0}button{min-height:42px}
+.sheet{padding:10px}.phead .top{flex-wrap:wrap}#diet .week,#diet .week tbody,#diet .week tr,#diet .week td,#diet .week th{display:block;width:auto!important}#diet .week tr:first-child{display:none}#diet .week tr{margin-bottom:10px}
+#diet td:nth-child(2)::before{content:'الفطار';font-weight:800}#diet td:nth-child(3)::before{content:'الغداء';font-weight:800}#diet td:nth-child(4)::before{content:'العشاء';font-weight:800}#rx table{table-layout:fixed;word-wrap:break-word}}
+@page{size:A4;margin:9mm}
+@media print{body{background:#fff}header.app,nav,.noprint{display:none!important}main{padding:0;max-width:none}.tab{display:none!important}.tab.on{display:block!important}
+.two{columns:2!important}#diet{font-size:14.5px!important;line-height:1.5}#diet table{font-size:13.5px}#diet .week td,#diet .week th{padding:4px 7px;line-height:1.4}#diet p{margin:2px 0}#diet .phead{margin-bottom:4px}.pb{break-before:page;margin-top:0}#diet h3{break-after:avoid}.sheet{box-shadow:none;border:0;padding:0;margin:0;max-width:none;font-size:12px}[contenteditable]:hover{outline:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.scroll{overflow:visible}}
+</style>
+</head>
+<body>
+<header class="app"><h1>مساعد عيادة السمنة والنحافة والتغذية العلاجية</h1><small>أداة مساعدة لقرار الطبيب، وليست بديلاً عنه</small></header>
+<nav id="nav"></nav>
+<main>
+<section class="tab on" id="t-patient">
+ <div class="card"><h2>بيانات المركز (تُحفظ على هذا الجهاز)</h2><div class="grid">
+  <label>اسم المركز<input id="cName" placeholder="مركز ..."></label><label>اسم الدكتور<input id="cDoc" placeholder="د. ..."></label>
+  <label>التخصص<input id="cSpec" value="أخصائي السمنة والنحافة والتغذية العلاجية"></label><label>العنوان / التليفون<input id="cAddr"></label></div></div>
+ <div class="card"><h2>بيانات الحالة</h2><div class="grid">
+  <label>اسم الحالة<input id="name"></label><label>التاريخ<input id="date" type="date"></label>
+  <label>السن (سنة)<input id="age" type="number" min="2" max="100"></label><label>النوع<select id="sex"><option value="f">أنثى</option><option value="m">ذكر</option></select></label>
+  <label>الطول (سم)<input id="ht" type="number"></label><label>الوزن (كجم)<input id="wt" type="number" step="0.1"></label>
+  <label>محيط الوسط (سم)<input id="waist" type="number"></label>
+  <label>النشاط<select id="act"><option value="1.2">خامل / عمل مكتبي</option><option value="1.375">نشاط خفيف 1-3 أيام</option><option value="1.55">متوسط 3-5 أيام</option><option value="1.725">عالٍ / عمل بدني</option></select></label>
+  <label>الغرض<select id="goal"><option value="lose">تخسيس</option><option value="gain">زيادة وزن</option><option value="keep">تثبيت</option></select></label>
+  <label>المعدل المطلوب<select id="rate"><option value="0.25">ربع كيلو أسبوعياً (≈1 كجم/شهر)</option><option value="0.5" selected>نصف كيلو أسبوعياً (≈2 كجم/شهر)</option><option value="0.75">ثلاثة أرباع كيلو أسبوعياً (≈3 كجم/شهر)</option><option value="1">كيلو أسبوعياً (≈4 كجم/شهر)</option><option value="1.5">كيلو ونصف أسبوعياً (≈6 كجم/شهر)</option><option value="2">2 كيلو أسبوعياً (≈8 كجم/شهر)</option></select></label>
+  <label>الوزن المستهدف (اختياري)<input id="target" type="number" step="0.5"></label>
+  <label>للأقل من 18: تصنيف المئين (BMI-for-age)<select id="ped"><option value="">— من منحنى WHO/CDC —</option><option value="under">نحافة (أقل من 5th)</option><option value="normal">طبيعي</option><option value="over">زيادة وزن (85–95th)</option><option value="obese">سمنة (95th فأكثر)</option></select></label>
+  <label>eGFR (إن وجد)<input id="egfr" type="number"></label></div>
+  <label style="margin-top:8px;font-weight:400"><input type="checkbox" id="workup" style="width:auto;margin-left:6px">في النحافة: استبعدت الأسباب المرضية (يسمح بترشيح فاتح للشهية)</label>
+  <h3>التاريخ المرضي والأدوية الحالية (مهم لاختيار العلاج)</h3><label class="alert" style="font-weight:700"><input type="checkbox" id="none" style="width:auto;margin-left:6px">لا توجد أمراض مزمنة ولا أدوية حالية</label><div class="chk" id="conds"></div>
+  <label style="margin-top:8px">نتائج التحاليل / ملاحظات (مثال: ديدان دبوسية، عسر هضم، أنيميا، نقص فيتامين د)<textarea id="notes" rows="3"></textarea></label>
+  <p><button class="pri" onclick="build()">احسب وأنشئ البرنامج</button> <button onclick="saveP()">حفظ الحالة</button> <button onclick="newP()">حالة جديدة</button></p></div>
+ <div id="summary"></div>
+ <div class="card"><h2>الحالات المحفوظة</h2><p style="margin:0 0 6px">محفوظة داخل هذا المتصفح فقط. خذ نسخة احتياطية دورياً.</p><div id="saved"></div>
+  <p><button onclick="backup()">تنزيل نسخة احتياطية</button> <label>استرجاع نسخة<input type="file" accept=".json" onchange="restore(this)"></label></p></div>
+</section>
+<section class="tab" id="t-drugs"><div class="card"><h2>اختيار العلاج</h2><p>لا يُضاف أي دواء تلقائياً. اختر ما تقرره، وعدّل الجرعة والمدة قبل الطباعة. راجع النشرة المعتمدة من هيئة الدواء المصرية.</p><div id="drugs">أنشئ البرنامج أولاً.</div></div></section>
+<section class="tab" id="t-diet"><div class="noprint card"><button class="pri" onclick="window.print()">طباعة النظام الغذائي</button> أي نص في الورقة يمكن تعديله بالضغط عليه.</div><div class="sheet" id="diet">أنشئ البرنامج أولاً.</div></section>
+<section class="tab" id="t-rx"><div class="noprint card"><button class="pri" onclick="window.print()">طباعة الروشتة</button> <button onclick="addRow()">إضافة سطر</button> راجع كل سطر قبل التوقيع.</div><div class="sheet" id="rx">أنشئ البرنامج أولاً.</div></section>
+<section class="tab" id="t-labs"><div class="noprint card"><button class="pri" onclick="window.print()">طباعة طلب التحاليل والمتابعة</button></div><div class="sheet" id="labs">أنشئ البرنامج أولاً.</div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const TABS=[['patient','الحالة'],['drugs','اختيار العلاج'],['diet','النظام الغذائي'],['rx','الروشتة'],['labs','التحاليل والمتابعة']];
+$('nav').innerHTML=TABS.map(([k,t],i)=>`<button data-k="${k}" class="${i?'':'on'}" onclick="show('${k}')">${t}</button>`).join('');
+function show(k){document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('on',e.id=='t-'+k));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.k==k))}
+const CONDS={dm:'سكر نوع 2',t1:'سكر نوع 1',predm:'مقدمات سكر / مقاومة إنسولين',pcos:'تكيس مبايض',htn:'ضغط مرتفع',htnU:'ضغط غير منضبط',lipid:'اضطراب دهون',cvd:'مرض قلبي / اضطراب نظم',hf:'فشل قلب',osa:'انقطاع النفس أثناء النوم',liver:'مرض كبدي / دهون على الكبد',ckd:'مرض كلوي مزمن',gall:'حصوات / مرض مرارة / ركود صفراوي',panc:'التهاب بنكرياس سابق',mtc:'MTC أو MEN2 (شخصي/عائلي)',preg:'حمل أو تخطيط للحمل',lact:'رضاعة',seiz:'صرع / تشنجات',ed:'اضطراب أكل (حالي أو سابق)',psych:'اكتئاب / قلق / مرض نفسي',maoi:'يتناول MAOI',opioid:'أفيونات (منها الترامادول)',withdraw:'انسحاب كحول / مهدئات',glauc:'جلوكوما ضيقة الزاوية',retention:'تضخم بروستاتا / احتباس بول',gio:'انسداد / ضيق بالجهاز الهضمي',malabs:'سوء امتصاص مزمن',celiac:'سيلياك / حساسية جلوتين',shell:'حساسية قشريات',warf:'وارفارين / مضاد تجلط',cyclo:'سيكلوسبورين',insulin:'إنسولين أو سلفونيل يوريا',ocp:'حبوب منع حمل',hypo:'قصور غدة درقية مؤكد',bari:'بعد عملية تكميم / تحويل مسار'};
+$('conds').innerHTML=Object.entries(CONDS).map(([k,v])=>`<label><input type="checkbox" value="${k}">${v}</label>`).join('');
+$('none').onchange=()=>{if($('none').checked)document.querySelectorAll('#conds input').forEach(e=>e.checked=false)};
+$('conds').addEventListener('change',e=>{if(e.target.checked)$('none').checked=false});
+/* نتائج التحاليل المكتوبة في الملاحظات */
+const FIND={worm:['ديدان أو طفيليات',/ديدان|ديديان|دود[ةه]?(\s|$)|دبوسي|[اإ]سكارس|[اإ]نكلستوما|شريطي|طفيلي|worm/],
+dys:['عسر هضم / انتفاخ',/عسر (ال)?هضم|سوء (ال)?هضم|انتفاخ|dyspepsia/],hp:['جرثومة المعدة',/جرثوم|pylori/i],
+gerd:['ارتجاع / حموضة',/ارتجاع|حموض|gerd/i],cons:['إمساك',/[إا]مساك/],ibs:['قولون / إسهال',/قولون|[إا]سهال|ibs/i],
+iron:['نقص حديد / فيريتين',/نقص (ال)?حديد|(فيريتين|ferritin) (منخفض|قليل|low)/i],anemia:['أنيميا',/[أا]نيميا|فقر (ال)?دم/],
+vitd:['نقص فيتامين د',/نقص (في )?(فيتامين|فيتامبن) ?(د|d)|(فيتامين|vit\.? ?d) ?(د )?(منخفض|قليل|low)/i],b12:['نقص B12',/نقص (فيتامين )?b ?12|b ?12 (منخفض|قليل|low)/i],
+lactose:['حساسية لاكتوز',/لاكتوز|lactose/i],uric:['حمض يوريك مرتفع / نقرس',/يوريك|نقرس|uric/i],liver:['دهون على الكبد',/دهون (على )?(ال)?كبد|fatty liver/i]};
+function findings(t){const f={};String(t||'').split(/[\n،,;.+]| و(?=لا |مفيش )/).forEach(seg=>{if(/لا يوجد|لايوجد|مفيش|لا توجد|سلبي|سليم|طبيعي|negative|(^|\s)(لا|بدون) /i.test(seg))return;for(const k in FIND)if(FIND[k][1].test(seg))f[k]=1});return f}
+const FIELDS=['name','date','age','sex','ht','wt','waist','act','goal','rate','target','ped','egfr','notes'];
+const today=()=>new Date().toLocaleDateString('en-CA');
+$('date').value=today();
+const cen=store.get('nc_center',{});['cName','cDoc','cSpec','cAddr'].forEach(i=>{if(cen[i])$(i).value=cen[i];$(i).oninput=()=>{cen[i]=$(i).value;store.set('nc_center',cen)}});
+let P=null,SEL={};
+function read(){const p={c:{}};FIELDS.forEach(f=>p[f]=$(f).value);document.querySelectorAll('#conds input:checked').forEach(e=>p.c[e.value]=1);['age','ht','wt','waist','egfr','target','rate'].forEach(f=>p[f]=p[f]===''?null:+p[f]);p.none=$('none').checked;p.workup=$('workup').checked;p.f=findings(p.notes);return p}
+
+function calc(p){
+ const m=p.ht/100,bmi=p.wt/m**2,child=p.age<18,c=p.c,male=p.sex=='m',al=[];
+ const cat=child?({under:'نحافة',normal:'طبيعي',over:'زيادة وزن',obese:'سمنة'}[p.ped]||'غير محدد'):bmi<18.5?'نحافة':bmi<25?'طبيعي':bmi<30?'زيادة وزن':bmi<35?'سمنة درجة 1':bmi<40?'سمنة درجة 2':'سمنة درجة 3';
+ let bmr;
+ if(!child)bmr=10*p.wt+6.25*p.ht-5*p.age+(male?5:-161);
+ else if(p.age<3)bmr=male?60.9*p.wt-54:61*p.wt-51;
+ else if(p.age<10)bmr=male?22.7*p.wt+495:22.5*p.wt+499;
+ else bmr=male?17.5*p.wt+651:12.2*p.wt+746;
+ const tdee=bmr*+p.act;let goal=p.goal;
+ if(goal=='lose'&&((!child&&bmi<18.5)||(child&&!['over','obese'].includes(p.ped)))){goal='keep';al.push(['red','تم إيقاف برنامج التخسيس: الوزن لا يستدعي إنقاصه (أو لم يُحدد المئين للطفل).'])}
+ if(c.ed){goal='keep';al.push(['red','اضطراب أكل: لا يُنشأ عجز سعرات ولا تُقترح أدوية وزن. يلزم تحويل لفريق متخصص، ومراجعة طريقة عرض الأرقام للمريض.'])}
+ if(c.preg||c.lact){if(goal=='lose')goal='keep';al.push(['red','حمل/رضاعة: لا عجز سعرات ولا أدوية تخسيس. أضف احتياج الحمل أو الرضاعة يدوياً (تقريباً +340 إلى +500 سعر حسب المرحلة).'])}
+ let kcal=tdee;
+ const want=p.rate||0.5,daily=want*1100;
+ if(goal=='lose')kcal=child?tdee-(p.age>=12?300:0):Math.max(tdee-daily,male?1500:1200);
+ if(goal=='gain')kcal=tdee+(child?300:Math.min(daily,1000));
+ if(goal=='lose')kcal=Math.min(kcal,tdee);
+ kcal=Math.round(kcal/50)*50;
+ const ideal=[18.5*m*m,24.9*m*m];
+ let rate=0,target=null,weeks=null;
+ if(!child&&(goal=='lose'||goal=='gain')){
+  rate=Math.max(0,Math.abs(kcal-tdee)*7/7700);
+  if(want-rate>0.07)al.push(['red',`المعدل المطلوب ${want} كجم أسبوعياً لا يتحقق بأمان بالنظام وحده. المتوقع من هذا البرنامج حوالي ${rate.toFixed(2)} كجم أسبوعياً (${goal=='lose'?'لا ننزل عن الحد الأدنى للسعرات':'أقصى فائض 1000 سعر'}).`]);
+  if(goal=='lose'&&rate>1)al.push(['','النزول السريع (أكثر من كيلو أسبوعياً) يزيد خطر حصوات المرارة وفقد العضلات: متابعة أقرب وبروتين كافٍ.']);
+  const def=goal=='lose'?Math.max(p.wt*0.9,ideal[1]):ideal[0];
+  target=p.target||Math.round(def*10)/10;
+  if(goal=='lose'&&target<ideal[0]){target=Math.round(ideal[0]*10)/10;al.push(['red','الوزن المستهدف أقل من الحد الصحي، فتم رفعه إلى '+target+' كجم.'])}
+  const diff=goal=='lose'?p.wt-target:target-p.wt;
+  if(diff<=0){target=null;al.push(['','الوزن المستهدف لا يتفق مع الغرض (تخسيس/زيادة). راجعه.'])}
+  else if(rate>0.05)weeks=Math.ceil(diff/rate);
+ }
+ if(child&&goal!='keep')al.push(['','للأطفال لا يُطبق معدل كيلو/أسبوع.']);
+ const ref=!child&&bmi>=30?25*m*m+0.25*(p.wt-25*m*m):p.wt;
+ let ppk=child?1.1:goal=='lose'?1.3:goal=='gain'?1.5:1;
+ if(c.ckd){ppk=0.8;al.push(['red','مرض كلوي: البروتين محسوب 0.8 جم/كجم، ويجب ضبط البوتاسيوم والفوسفور والسوائل حسب المرحلة. (مرضى الغسيل يحتاجون بروتين أعلى.)'])}
+ const protein=Math.round(ref*ppk);
+ if(!child&&bmi<16&&goal=='gain')al.push(['red','نحافة شديدة: خطر متلازمة إعادة التغذية. افحص P وK وMg، أعط ثيامين، وابدأ بسعرات منخفضة وزدها تدريجياً مع متابعة لصيقة. لا تستخدم سعرات هذا البرنامج مباشرة.']);
+ if(p.goal=='gain'&&bmi>=25&&!child)al.push(['','الغرض زيادة وزن رغم أن المؤشر 25 أو أكثر. راجع الهدف.']);
+ if(goal=='gain')al.push(['','النحافة: استبعد أسباباً مرضية (غدة درقية، سيلياك، سكر، درن، أورام، طفيليات، نفسية) قبل فتح الشهية.']);
+ if(c.t1||c.insulin)al.push(['','إنسولين/سلفونيل يوريا: خطر هبوط السكر مع تقليل السعرات. راجع جرعات العلاج.']);
+ if(c.bari)al.push(['red','بعد جراحة السمنة: هذا النموذج لا يناسب مراحل ما بعد العملية. عدّل القوام وحجم الوجبات يدوياً.']);
+ if(child)al.push(['','طفل/مراهق: معادلة Schofield، والهدف دعم النمو. المتابعة بمنحنيات النمو.']);
+ return {rate,target,weeks,want,bmi,cat,child,bmr,tdee,kcal,protein,goal,ideal,al,water:Math.min(3.5,Math.max(1,p.wt*0.033)).toFixed(1)};
+}
+
+/* ---------- diet: exchange system ---------- */
+function exchanges(r,p){
+ const k=r.kcal,big=k>=2500,veg=4;
+ let milk=p.c.ckd?1:big&&r.goal=='gain'?4:r.child||r.goal=='gain'?3:2,fruit=k<1500?2:k<2200?3:big&&!p.c.ckd?5:4;
+ let pr=Math.max(2,Math.round((r.protein-milk*8-veg*2-(k*0.45/80)*2)/7));
+ if(big&&!p.c.ckd)pr=Math.max(pr,k>=3200?10:8);
+ const fixed=milk*(r.goal=='lose'?100:130)+fruit*60+veg*25+pr*65;
+ let fat=Math.max(3,Math.round(k*0.14/45));
+ const starch=Math.min(k>=3200?18:15,Math.max(4,Math.round((k-fixed-fat*45)/80)));
+ fat=Math.max(2,Math.round((k-fixed-starch*80)/45));
+ let st=starch,fu=fruit;
+ if(p.c.dm||p.c.t1||p.c.predm||p.c.pcos){fu=Math.min(fu,3);st=Math.min(st,Math.max(4,Math.round(k*0.40/80)));if(!p.c.ckd)pr+=Math.min(3,Math.round((starch-st)*80/2/65))}
+ const U=()=>milk*(r.goal=='lose'?100:130)+fu*60+veg*25+pr*65+st*80;
+ while(U()+90>k+30){if(pr>6)pr--;else if(st>4)st--;else if(fu>2)fu--;else if(pr>3)pr--;else break}
+ const used=U();
+ fat=Math.max(2,Math.round((k-used)/45));
+ return {milk,fruit:fu,veg,pr,starch:st,fat};
+}
+function split(n,w){const raw=w.map(x=>x*n),out=raw.map(Math.floor);let left=n-out.reduce((a,b)=>a+b,0);raw.map((v,i)=>[v-out[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,left).forEach(([,i])=>out[i]++);return out}
+const fr=n=>{const w=Math.floor(n),r=Math.round((n-w)*4)/4,f={0:'',0.25:'¼',0.5:'½',0.75:'¾',1:''}[r];return (r==1?w+1:(w||'')+''+f)||'¼'};
+const bread=(n,p)=>p.c.celiac?`أرز مطهو ${fr(n/3)} كوب`:`${fr(n/3)} رغيف بلدي`;
+function lunchStarch(i,n,p){
+ if(n<1)return 'بدون نشويات';
+ const a=[`أرز ${n*4} ملاعق كبيرة (≈${n*60} جم)`,p.c.celiac?`بطاطس مسلوقة ${n*90} جم`:`مكرونة ${n*5} ملاعق كبيرة (≈${n*60} جم)`,`محشي كرنب ${n*3} أصابع أو ورق عنب ${n*4} أصابع`,`أرز ${n*4} ملاعق`,p.c.celiac?`أرز ${n*4} ملاعق`:bread(n,p),`بطاطس بالفرن ${n*90} جم`,`محشي كوسة/فلفل ${n} حبة متوسطة`];return a[i]}
+function lunchProt(i,n){
+ const g=n*30;return [`فراخ بدون جلد ${g} جم مطهوة`,`لحم أحمر قليل الدهن ${g} جم`,`فراخ ${g} جم`,`سمك مشوي ${n*40} جم`,`عدس أو لوبيا ${fr(n/2)} كوب + فراخ ${Math.max(30,g-60)} جم`,`لحم مفروم قليل الدهن ${g} جم`,`سمك أو تونة مصفاة ${g} جم`][i]}
+function meals(p,r,e){
+ const s=split(e.starch,[.27,.35,.21,.17]),pr=split(e.pr,[.25,.5,.25]),extra=Math.max(0,e.fat-8),f=split(e.fat-extra,[.35,.4,.25]);
+ const nuts=extra?(p.c.ckd?' + زيت إضافي على الأكل '+extra+' ملعقة صغيرة':' + مكسرات '+Math.min(extra,5)*6+' حبة'+(extra>5?' + طحينة '+(extra-5)*2+' ملعقة صغيرة':'')):'';
+ const dairy=r.goal=='lose'?'خالي/قليل الدسم':'كامل الدسم';
+ return ['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'].map((d,i)=>{
+  const b=[`فول ${fr(Math.max(1,pr[0])/2)} كوب`,`بيض ${Math.max(1,pr[0])}`,`جبنة قريش ${Math.max(1,pr[0])*2} ملاعق كبيرة`][i%3];
+  const dn=[`جبنة قريش ${Math.max(1,pr[2])*2} ملاعق`,`بيض ${Math.max(1,pr[2])}`,`تونة مصفاة ${Math.max(1,pr[2])*30} جم`,`فول ${fr(Math.max(1,pr[2])/2)} كوب`][i%4];
+  let L=`${lunchProt(i,Math.max(1,pr[1]))} + ${lunchStarch(i,s[1],p)}`,B=b,N=dn;
+  if(p.c.ckd){const swap=x=>x.startsWith('فول')?'بياض بيض 2':x;B=swap(b);N=swap(dn);
+   L=`${['فراخ بدون جلد','لحم أحمر قليل الدهن','سمك مشوي'][i%3]} ${Math.max(1,pr[1])*30} جم + ${s[1]?(i%2&&!p.c.celiac?`مكرونة ${s[1]*5} ملاعق`:`أرز ${s[1]*4} ملاعق`):'بدون نشويات'}`}
+  const f_=p.f;if(f_.dys||f_.ibs||f_.gerd){if(i==2||i==4||i==6)L=`فراخ أو سمك مشوي ${Math.max(1,pr[1])*30} جم + أرز ${Math.max(1,s[1])*4} ملاعق`;B=B.startsWith('فول')?`بيض مسلوق ${Math.max(1,pr[0])}`:B;N=N.startsWith('فول')?`جبنة قريش ${Math.max(1,pr[2])*2} ملاعق`:N}
+  return [d,
+  `${B} + ${bread(s[0],p)} + خضار طازج + ${f[0]} ملعقة صغيرة زيت`,
+  `${L} + سلطة وخضار مطبوخ + ${f[1]} ملعقة صغيرة زيت للطهي`,
+  `${N} + ${bread(s[2],p)} + خيار/طماطم${f[2]?` + ${f[2]} ملعقة صغيرة زيت`:''}`,
+  `${p.f.lactose?'لبن أو زبادي خالي اللاكتوز':'لبن/زبادي'} ${dairy}: ${e.milk} كوب موزعة + فاكهة: ${e.fruit} حصص${s[3]?` + ${p.c.ckd?'أرز مطهو إضافي '+s[3]*4+' ملاعق':p.c.celiac?'بطاطا '+s[3]*70+' جم':'بليلة أو بطاطا ('+s[3]+' حصة)'}`:''}${nuts}`];
+ });
+}
+function mealKcal(r,e){const s=split(e.starch,[.27,.35,.21,.17]),pr=split(e.pr,[.25,.5,.25]),extra=Math.max(0,e.fat-8),f=split(e.fat-extra,[.35,.4,.25]);
+ const m=i=>s[i]*80+pr[i]*65+f[i]*45;const b=m(0)+25,l=m(1)+50,d=m(2)+25,sn=s[3]*80+extra*45+e.milk*(r.goal=='lose'?100:130)+e.fruit*60;
+ const t=b+l+d+sn,carb=e.starch*15+e.fruit*15+e.milk*12+e.veg*5,prot=e.starch*2+e.pr*7+e.milk*8+e.veg*2;
+ return {b,l,d,sn,t,carb,prot,fatg:Math.max(0,Math.round((t-carb*4-prot*4)/9))}}
+function header(p,r,title){return `<div class="phead"><div class="top"><div><div class="center" contenteditable>${esc($('cName').value||'اسم المركز')}</div><div contenteditable>${esc($('cDoc').value||'اسم الدكتور')}</div><div contenteditable>${esc($('cSpec').value)}</div></div><div style="text-align:left"><b>${title}</b><div>التاريخ: <span contenteditable>${esc(p.date.split('-').reverse().join('/'))}</span></div><div contenteditable>${esc($('cAddr').value)}</div></div></div>
+<div class="meta"><span>الاسم: <b contenteditable>${esc(p.name||'—')}</b></span><span>السن: <b contenteditable>${p.age}</b></span><span>النوع: <b>${p.sex=='m'?'ذكر':'أنثى'}</b></span><span>الوزن: <b contenteditable>${p.wt}</b> كجم</span><span>الطول: <b contenteditable>${p.ht}</b> سم</span><span>BMI: <b contenteditable>${r.bmi.toFixed(1)}</b></span></div></div>`}
+function dietSheet(p,r){
+ if(p.c.ed)return header(p,r,'الخطة الغذائية')+'<div contenteditable><p>وجبات منتظمة تُحدد بالتنسيق مع الفريق المعالج.</p></div>';
+ if(!r.child&&r.bmi<16)return header(p,r,'الخطة الغذائية')+'<div contenteditable><p><b>نحافة شديدة:</b> تُكتب خطة إعادة التغذية بمعرفة الطبيب بعد فحص الأملاح (P, K, Mg)، مع بداية بسعرات منخفضة وزيادة تدريجية ومتابعة لصيقة.</p><p>&nbsp;</p></div>';
+ const e=exchanges(r,p),c=p.c;
+ let ban=['المشروبات الغازية والعصائر المحلاة','المقليات والوجبات السريعة','اللحوم المصنعة (لانشون، سجق، بسطرمة)','السمن الصناعي والدهون المتحولة'];
+ if(r.goal=='lose')ban.push('الحلويات الشرقية والغربية (كنافة، بسبوسة، جاتوه)','الفينو والمخبوزات الدسمة والفطير','الدهون الظاهرة وجلد الفراخ والكوارع والممبار');
+ if(r.goal=='gain')ban.push('الشاي والقهوة قبل أو مع الوجبات','شرب كميات كبيرة قبل الأكل مباشرة');
+ if(c.dm||c.t1||c.predm)ban.push('السكر والعسل والمربى','عصير القصب والفواكه','الإفراط في البلح والمانجو والعنب والتين');
+ if(c.htn||c.htnU||c.hf||c.ckd)ban.push('المخللات والفسيخ والرنجة','الجبن المالح ومرقة المكعبات','إضافة الملح على المائدة');
+ if(c.lipid||c.cvd||c.liver)ban.push('الكبدة والمخ والكلاوي بكثرة','القشطة والزبدة والسمن البلدي');
+ if(c.celiac)ban.push('القمح والشعير: العيش العادي، المكرونة، الفريك، البرغل، البليلة القمح');
+ if(c.shell)ban.push('الجمبري والكابوريا وكل القشريات');
+ if(c.ckd)ban.push('المكسرات والبقوليات والموز والتمر والبطاطس إلا بكمية يحددها الطبيب');
+ if(c.gall)ban.push('الوجبات عالية الدهون');
+ if(c.preg)ban.push('الأسماك عالية الزئبق، اللحوم والبيض غير المطهو جيداً، اللبن غير المبستر، الكبدة بكثرة');
+ const f=p.f;
+ if(f.dys||f.gerd||f.ibs)ban.push('المحشي والبقوليات والكرنب والقرنبيط وقت الأعراض','الأكل الحار والدسم');
+ if(f.gerd)ban.push('القهوة والشاي الثقيل والنعناع والشوكولاتة والطماطم الكثيرة');
+ if(f.lactose)ban.push('اللبن العادي ومنتجاته غير خالية اللاكتوز');
+ if(f.uric)ban.push('الكبدة والكلاوي والمخ والسردين والإفراط في اللحوم والبقوليات','العصائر المحلاة');
+ if(f.liver)ban.push('السكريات المضافة والدهون المشبعة');
+ const tips=r.goal=='gain'?['3 وجبات رئيسية و2–3 سناك في مواعيد ثابتة.','أضف سعرات مركزة: مكسرات، طحينة، زيت زيتون، تمر، لبن.','تمارين مقاومة 2–3 مرات أسبوعياً لبناء العضلات.','متابعة الوزن أسبوعياً في نفس الظروف.']:
+ ['ابدأ الوجبة بالسلطة وكُل ببطء (20 دقيقة).','نصف الطبق خضار، ربع بروتين، ربع نشويات.','الطهي بالشوي أو السلق أو الفرن.','مشي أو نشاط 150–300 دقيقة أسبوعياً وتمارين مقاومة مرتين، حسب الحالة.','نوم 7–8 ساعات، ووزن مرة أسبوعياً.'];
+ if(r.child)tips.splice(0,tips.length,'وجبات عائلية منتظمة وإفطار يومي.','60 دقيقة لعب أو رياضة يومياً وتقليل الشاشات.','لا حرمان ولا تعليقات سلبية على الوزن.');
+
+ if(f.dys||f.gerd)tips.push('وجبات صغيرة متكررة ومضغ جيد، ولا نوم قبل مرور 3 ساعات على الأكل.');
+ if(f.cons)tips.push('زيادة الخضار والفاكهة والماء والحركة لتخفيف الإمساك.');
+ if(f.worm)tips.push('غسل اليدين وقص الأظافر وغسل الخضار جيداً، وإعادة تحليل البراز بعد العلاج.');
+ if(f.iron||f.anemia)tips.push('مصادر حديد مع ليمون أو برتقال، والشاي بعيداً عن الوجبات بساعتين.');
+
+ if(c.dm||c.t1||c.predm||c.pcos)tips.push('وزّع النشويات على الوجبات، واختر العيش البلدي والبقوليات، والفاكهة ثمرة كاملة لا عصير.');
+ if(c.htn||c.hf)tips.push('ملح أقل من ملعقة صغيرة يومياً، ونكّه بالليمون والثوم والأعشاب.');
+ if(c.lipid||c.cvd)tips.push('سمك مرتين أسبوعياً، وزيت زيتون، وشوفان وخضار غنية بالألياف.');
+ if(c.liver)tips.push('إنقاص 7–10% من الوزن يحسن دهون الكبد، وتجنب العصائر.');
+ if(c.pcos)tips.push('نشاط منتظم وتمارين مقاومة لتحسين مقاومة الإنسولين.');
+ const goalT={lose:'إنقاص وزن',gain:'زيادة وزن',keep:'تغذية متوازنة'}[r.goal];
+ return header(p,r,'النظام الغذائي')+`<div contenteditable>
+<p><b>الهدف:</b> ${goalT} — <b>السعرات:</b> حوالي ${r.kcal} سعر — <b>البروتين:</b> حوالي ${mealKcal(r,e).prot} جم — <b>الماء:</b> ${c.ckd||c.hf?'حسب تعليمات الطبيب':r.water+' لتر'}</p>
+${r.rate?`<p><b>المعدل المتوقع:</b> ${r.goal=='lose'?'نزول':'زيادة'} حوالي ${r.rate.toFixed(2)} كجم أسبوعياً${r.target?' — <b>الوزن المستهدف:</b> '+r.target+' كجم':''}</p>`:''}
+<p><b>توزيع السعرات التقريبي:</b> فطار ${mealKcal(r,e).b} · غداء ${mealKcal(r,e).l} · عشاء ${mealKcal(r,e).d} · بين الوجبات ${mealKcal(r,e).sn} = <b>${mealKcal(r,e).t}</b> سعر (كربوهيدرات ≈${mealKcal(r,e).carb} جم، بروتين ≈${mealKcal(r,e).prot} جم، دهون ≈${mealKcal(r,e).fatg} جم)</p>
+<p><b>حصص اليوم:</b> نشويات ${e.starch} · بروتين ${e.pr} · لبن ${e.milk} · فاكهة ${e.fruit} · خضار ${e.veg} أو أكثر · دهون ${e.fat}</p>
+<div class="scroll"><table class="week"><tr><th>اليوم</th><th>الفطار</th><th>الغداء</th><th>العشاء</th></tr>${meals(p,r,e).map(m=>`<tr>${m.slice(0,4).map((x,i)=>i?`<td>${x.split(' + ').map(t=>'<div>• '+t+'</div>').join('')}</td>`:`<th class="day">${x}</th>`).join('')}</tr>`).join('')}</table></div>
+<p><b>بين الوجبات يومياً:</b> ${meals(p,r,e)[0][4]}</p>
+<div class="pb"><b>${esc(p.name||'')}</b> — البدائل والممنوعات والنصائح</div>
+<h3>البدائل (كل سطر = حصة واحدة)</h3><table>
+<tr><th>النشويات</th><td>${c.ckd?(c.celiac?'':'ثلث رغيف بلدي = 5 ملاعق مكرونة = '):c.celiac?'':'ثلث رغيف بلدي = نصف رغيف شامي صغير = 5 ملاعق مكرونة = '}4 ملاعق أرز${c.ckd?'':' = بطاطس صغيرة (90 جم) = 3 أصابع محشي كرنب'}</td></tr>
+<tr><th>البروتين</th><td>30 جم لحم أو فراخ مطهوة = 40 جم سمك = بيضة = 2 ملعقة جبنة قريش${c.ckd?'':' = نصف كوب فول'}</td></tr>
+<tr><th>اللبن</th><td>كوب لبن (240 مل) = علبة زبادي كبيرة = كوب رايب</td></tr>
+<tr><th>الفاكهة</th><td>${c.ckd?'تفاحة صغيرة = كمثرى صغيرة = كوب فراولة':c.dm||c.t1||c.predm?'تفاحة أو برتقالة صغيرة = كمثرى = 2 جوافة صغيرة = كوب بطيخ':'تفاحة أو برتقالة صغيرة = نصف موزة = 2 تمرة = كوب بطيخ = نصف كوب مانجو مكعبات = 12 حبة عنب = 2 جوافة صغيرة'}</td></tr>
+<tr><th>الدهون</th><td>ملعقة صغيرة زيت${c.ckd?'':' = 6 لوزات = 2 ملعقة صغيرة طحينة'}${c.ckd||c.htn||c.hf?'':' = 8 زيتونات'}</td></tr></table>
+<h3>الممنوع أو المقيد</h3><ul class="two">${ban.map(x=>`<li>${x}</li>`).join('')}</ul>
+<h3>نصائح</h3><ul class="two">${tips.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+}
+
+/* ---------- drugs ---------- */
+function D(id,goal,name,brands,dose,dur,info,check){return {id,goal,name,brands,dose,dur,info,check}}
+const obes=(p,r)=>r.child?p.ped=='obese':r.bmi>=30||(r.bmi>=27&&['dm','predm','htn','lipid','osa','cvd'].some(k=>p.c[k]));
+function obesityGate(p,r,min,no,w){if(p.c.preg||p.c.lact)no.push('حمل أو رضاعة');if(p.c.ed)no.push('اضطراب أكل');if(r.goal!='lose')no.push('الهدف ليس تخسيس');if(p.age<min)no.push(`أقل من ${min} سنة`);if(!obes(p,r))no.push('لا يحقق معيار BMI (30 أو أكثر، أو 27 مع مرض مصاحب)');if(p.age>=75)w.push('75 سنة فأكثر: بيانات محدودة')}
+function glp(p,no,w){const c=p.c;if(c.mtc)no.push('MTC / MEN2');if(c.t1)w.push('سكر نوع 1: ليس بديلاً للإنسولين');if(c.panc)w.push('تاريخ التهاب بنكرياس: يُفضل التجنب');if(c.gall)w.push('مرض مرارة');if(c.gio)w.push('اضطراب هضمي: تجنب في خزل المعدة الشديد');if(c.insulin)w.push('خطر هبوط سكر: قلل جرعة الإنسولين/السلفونيل');if(c.dm)w.push('افحص قاع العين (اعتلال الشبكية)');w.push('أبلغ طبيب التخدير قبل أي عملية. أوقف فوراً عند ألم بطن شديد أو فقد مفاجئ للنظر')}
+const DRUGS=[
+D('orl','lose','Orlistat','Xenical, Orly, Regimax','120 مجم مع كل وجبة رئيسية بها دهون (حتى 3 مرات)، ومالتي فيتامين (A,D,E,K) قبل النوم أو بفاصل ساعتين','12 أسبوع ثم تقييم','أوقف إذا كان النقص أقل من 5% بعد 12 أسبوع (للبالغين).',(p,r,no,w)=>{obesityGate(p,r,12,no,w);if(p.c.malabs)no.push('سوء امتصاص');if(p.c.gall)no.push('ركود صفراوي / مرض مرارة: راجع');if(p.c.cyclo)w.push('سيكلوسبورين: فاصل 3 ساعات ومتابعة المستوى');if(p.c.warf)w.push('تابع INR');if(p.c.hypo)w.push('ليفوثيروكسين بفاصل 4 ساعات');if(p.c.ckd)w.push('خطر أوكسالات وحصوات كلوية')}),
+D('lir','lose','Liraglutide','Saxenda (وليس Victoza)','0.6 مجم تحت الجلد يومياً، تزاد 0.6 مجم كل أسبوع حتى 3 مجم أو أقصى جرعة محتملة','16 أسبوع ثم تقييم','بالغون: أوقف إذا أقل من 5% بعد 12 أسبوع على 3 مجم. أقل من 18: أقل من 4%.',(p,r,no,w)=>{const young=p.age>=6&&p.age<12&&p.wt>=45;obesityGate(p,r,young?6:12,no,w);if(r.child&&p.age>=12&&p.wt<=60)no.push('مراهق وزنه 60 كجم أو أقل');if(young)w.push('6–11 سنة (45 كجم فأكثر): معتمد في أوروبا؛ تأكد من نشرة هيئة الدواء المصرية');glp(p,no,w)}),
+D('sem','lose','Semaglutide','Wegovy (وليس Ozempic)','0.25 مجم أسبوعياً 4 أسابيع ← 0.5 ← 1 ← 1.7 ← 2.4 مجم، كل خطوة 4 أسابيع حسب التحمل','20 أسبوع ثم تقييم','جرعة 7.2 مجم اعتُمدت للبالغين في أوروبا وأمريكا (2026)؛ تأكد من توافرها واعتمادها في مصر. يوقف قبل الحمل بشهرين على الأقل.',(p,r,no,w)=>{obesityGate(p,r,12,no,w);glp(p,no,w)}),
+D('tir','lose','Tirzepatide','Mounjaro (Zepbound هو الاسم الأمريكي)','2.5 مجم أسبوعياً 4 أسابيع ثم 5 مجم؛ تزاد 2.5 مجم كل 4 أسابيع على الأقل عند الحاجة حتى 15 مجم','12 أسبوع ثم تقييم','مع حبوب منع الحمل: وسيلة إضافية 4 أسابيع بعد البدء وبعد كل زيادة.',(p,r,no,w)=>{obesityGate(p,r,18,no,w);glp(p,no,w);if(p.c.ocp)w.push('حبوب منع الحمل: وسيلة إضافية غير فموية')}),
+D('nb','lose','Naltrexone/Bupropion ER 8/90','Evaneotrim','أسبوع 1: قرص صباحاً. 2: قرص ×2. 3: 2 صباحاً + 1 مساءً. 4 فأكثر: 2 ×2. لا يُكسر، ولا يؤخذ مع وجبة دسمة','16 أسبوع ثم تقييم','أوقف إذا أقل من 5% بعد 12 أسبوع على الجرعة الكاملة. القصور الكلوي أو الكبدي يستلزم خفض الجرعة أو المنع.',(p,r,no,w)=>{obesityGate(p,r,18,no,w);const c=p.c;[['seiz','صرع'],['htnU','ضغط غير منضبط'],['opioid','أفيونات / ترامادول'],['maoi','MAOI'],['withdraw','انسحاب كحول/مهدئات']].forEach(([k,t])=>c[k]&&no.push(t));if(p.egfr!=null&&p.egfr<15)no.push('فشل كلوي نهائي');if(c.psych)w.push('تحذير: تابع المزاج والأفكار الانتحارية، وراجع التداخلات');if(c.glauc)w.push('خطر جلوكوما');if(c.htn||c.cvd)w.push('تابع الضغط والنبض');if(c.liver||c.ckd)w.push('اضبط الجرعة');if(p.age>65)w.push('فوق 65: حذر شديد')}),
+D('met','any','Metformin','Glucophage, Cidophage, Amophage','500 مجم مع العشاء أسبوعاً، تزاد 500 أسبوعياً حتى 1500–2000 مجم/يوم','3 أشهر ثم تقييم','ليس دواء تخسيس مستقلاً.',(p,r,no,w)=>{if(!(p.c.dm||p.c.predm||p.c.pcos))no.push('لا يوجد استطباب (سكر / مقدمات / تكيس)');if(p.age<10)no.push('أقل من 10 سنوات');if(p.egfr!=null&&p.egfr<45)no.push('eGFR أقل من 45: لا يبدأ');if(p.egfr==null)w.push('اطلب eGFR قبل البدء');if(p.c.preg)w.push('الحمل: قرار طبيب النساء والغدد');w.push('B12 سنوياً، ويوقف قبل الصبغة')}),
+D('sglt','any','Empagliflozin / Dapagliflozin','Jardiance, Forxiga, Mellitofix','Empagliflozin 10 مجم أو Dapagliflozin 10 مجم صباحاً','3 أشهر ثم تقييم','تجنب الكيتو (خطر الحماض الكيتوني).',(p,r,no,w)=>{if(!(p.c.dm||p.c.hf||p.c.ckd))no.push('لا يوجد استطباب (سكر / فشل قلب / مرض كلوي)');if(p.c.t1)no.push('سكر نوع 1');if(p.age<10)no.push('أقل من 10');if(p.c.preg||p.c.lact)no.push('حمل/رضاعة');if(p.egfr!=null&&p.egfr<20)no.push('eGFR أقل من 20');w.push('حد eGFR يختلف حسب الاستطباب')}),
+D('lc','lose','L-Carnitine + Zinc (مكمل)','L-Carnitine Plus','قرص 1–2 مرة يومياً مع الأكل','8 أسابيع','دليل فقدان الوزن محدود.',(p,r,no,w)=>{obSupp(p,r,18,no)}),
+D('fib','lose','ألياف (تفاح / ردة)','Apple Lite, Bran Capsules','1–2 قبل الوجبات حتى 3 مرات مع كوبين ماء','8 أسابيع','فاصل ساعتين عن الأدوية و4 ساعات عن الليفوثيروكسين.',(p,r,no,w)=>{obSupp(p,r,12,no);if(p.c.gio)no.push('انسداد/ضيق هضمي');if(p.c.celiac)w.push('ممنوع Bran Capsules (قمح)')}),
+D('chi','lose','Chitosan + Vit C + Gymnema','Chitocal','1–2 كبسولة قبل الوجبات حتى 3 مرات','8 أسابيع','دليل محدود.',(p,r,no,w)=>{obSupp(p,r,18,no);if(p.c.shell)no.push('حساسية قشريات');if(p.c.warf)no.push('وارفارين');if(p.c.insulin||p.c.dm)w.push('تابع السكر')}),
+D('chr','lose','Chromium Picolinate','Chromax','200 مكجم 1–2 مرة قبل الأكل','8 أسابيع','أثر ضعيف على الوزن.',(p,r,no,w)=>{obSupp(p,r,18,no);if(p.c.ckd||p.c.liver)w.push('حذر كلوي/كبدي');if(p.c.insulin)w.push('تابع السكر')}),
+D('herb','lose','خلطات عشبية حارقة (غير موصى بها)','Top Ging, Fattache, Tulango Slim','حسب النشرة','لا يُنصح','خطر سمية كبدية وزيادة منبهات. تحقق من التسجيل؛ غير المسجل ممنوع.',(p,r,no,w)=>{obSupp(p,r,18,no);['htn','htnU','cvd','liver','psych'].some(k=>p.c[k])&&no.push('ضغط / قلب / كبد / قلق');w.push('غير موصى بها روتينياً')}),
+D('cyp','gain','Cyproheptadine','Triactin','','4 أسابيع ثم تقييم','فقط بعد استبعاد سبب مرضي. يسبب نعاساً.',(p,r,no,w)=>{gainGate(p,r,2,no);['glauc','retention','gio','maoi'].forEach(k=>p.c[k]&&no.push(CONDS[k]));if(p.age>=65)w.push('كبار السن: تجنب')}),
+D('piz','gain','Pizotifen (استخدام خارج النشرة للشهية)','Mosegor','','4 أسابيع ثم تقييم','زيادة الوزن أثر جانبي وليست استطباباً.',(p,r,no,w)=>{gainGate(p,r,2,no);['glauc','retention'].forEach(k=>p.c[k]&&no.push(CONDS[k]));if(p.c.seiz)w.push('حذر مع الصرع')}),
+D('enz','any','إنزيمات هاضمة','Digestin, Spasmo-Digestin, Digenorm','','4 أسابيع','Spasmo-Digestin يحتوي مضاد تقلص: راجع موانعه.',(p,r,no,w)=>{if(r.goal!='gain'&&!p.f.dys)no.push('لا يوجد عسر هضم ولا برنامج زيادة وزن');if(p.c.panc)w.push('تاريخ التهاب بنكرياس: راجع');if(p.age<1)no.push('أقل من سنة')}),
+D('ons','gain','مكمل غذائي فموي عالي السعرات','Ensure, Fortisip, Fresubin (للأطفال PediaSure)','','8 أسابيع','بين الوجبات.',(p,r,no,w)=>{if(r.goal!='gain')no.push('الهدف ليس زيادة وزن');if(p.c.dm)w.push('استخدم تركيبة مرضى السكر');if(p.c.ckd)w.push('تركيبة مناسبة للكلى')}),
+D('alb','any','Albendazole (للديدان المعوية)','Bendax, Alzental','400 مجم جرعة واحدة، وتكرر بعد أسبوعين للدبوسية','جرعة ثم إعادة تحليل البراز','لا يغطي كل الطفيليات: الشريطية والقزمة تحتاج Praziquantel أو Niclosamide، والجيارديا والأميبا تحتاج علاجاً مختلفاً.',(p,r,no,w)=>{if(!p.f.worm)no.push('لم تُذكر ديدان في الملاحظات');if(p.age<2)no.push('أقل من سنتين');if(p.c.preg)no.push('حمل');if(p.c.lact)w.push('رضاعة: راجع');if(p.c.liver)w.push('مرض كبدي: تابع الإنزيمات');w.push('تأكد من نوع الطفيل من تحليل البراز')}),
+D('iron','any','حديد (عند ثبوت النقص)','Ferose, Haemoton, Hydroferrin','','3 أشهر وإعادة الفيريتين','بفاصل ساعتين عن الكالسيوم والزنك والشاي. احفظه بعيداً عن الأطفال.',(p,r,no,w)=>w.push('لا يوصف قبل CBC وferritin')),
+D('vitd','any','Vitamin D3 (حسب مستوى 25-OH)','Vidrop, Davalindi, Biodal','','8 أسابيع ثم تحليل','تأكد من تركيز المستحضر.',(p,r,no,w)=>{w.push('لا جرعات عالية قبل التحليل');if(p.c.ckd)w.push('تابع الكالسيوم والفوسفور')}),
+D('b12','any','Vitamin B12','Depovit, Methylcobal, Neuroton*','','حسب المستوى','*Neuroton وMilga مركبات B متعددة: راجع التركيز.',(p,r,no,w)=>{}),
+D('zn','any','Zinc','Octozinc, Zinctron','','4–8 أسابيع','أكثر من 40 مجم طويلاً يسبب نقص نحاس.',(p,r,no,w)=>{}),
+D('om','any','Omega-3 (EPA+DHA)','Omega 3 Plus, Marincap','','3 أشهر','احسب الجرعة على EPA+DHA.',(p,r,no,w)=>{if(p.c.warf)w.push('خطر نزف');if(p.c.cvd)w.push('خطر رجفان أذيني بالجرعات العالية')}),
+D('lt4','any','Levothyroxine (للقصور المؤكد فقط)','Eltroxin, Euthyrox','','إعادة TSH بعد 6–8 أسابيع','ممنوع للتخسيس. على الريق قبل الفطار 30–60 دقيقة.',(p,r,no,w)=>{if(!p.c.hypo)no.push('لا يوجد قصور درقي مؤكد: ممنوع');if(p.c.cvd||p.age>=65)w.push('ابدأ بجرعة منخفضة')})
+];
+function obSupp(p,r,min,no){if(r.goal!='lose')no.push('الهدف ليس تخسيس');if(p.age<min)no.push(`أقل من ${min} سنة`);if(p.c.preg||p.c.lact)no.push('حمل/رضاعة');if(p.c.ed)no.push('اضطراب أكل')}
+function gainGate(p,r,min,no){if(r.goal!='gain')no.push('الهدف ليس زيادة وزن');if(p.age<min)no.push(`أقل من ${min} سنة`);if(p.c.preg||p.c.lact)no.push('حمل/رضاعة');if(p.c.ed)no.push('اضطراب أكل')}
+function doseFor(d,p){const a=p.age,w=p.wt,ch=a<18;
+ const t={cyp:a<7?'2 مجم (5 مل) 2–3 مرات يومياً (أقصى 12 مجم)':a<15?'4 مجم 2–3 مرات يومياً (أقصى 16 مجم)':'4 مجم 3 مرات قبل الأكل (أقصى 16 مجم)',
+ piz:ch?'جرعة الطفل حسب النشرة، لا تتجاوز 1.5 مجم/يوم مقسمة':'0.5 مجم مساءً، تزاد تدريجياً حتى 3 مرات',
+ enz:a<3?'2.5 مل مع الوجبات':a<12?'5 مل مع الوجبات':'1–2 قرص أو 15 مل مع الوجبات حتى 3 مرات',
+ ons:ch?'تركيبة أطفال حسب الوزن واحتياج النمو':'1–2 عبوة (250–600 سعر) يومياً بين الوجبات',
+ iron:ch?`3–6 مجم/كجم عنصر حديد يومياً = ${Math.min(120,Math.round(3*w))}–${Math.min(120,Math.round(6*w))} مجم (جرعة أو اثنتين)`:'60–120 مجم عنصر حديد يومياً أو يوم بعد يوم',
+ vitd:ch?'نقص: 2000 وحدة يومياً 6 أسابيع ثم 400–600 وحدة':'نقص (أقل من 20): 50,000 وحدة أسبوعياً 8 أسابيع ثم 1500–2000 وحدة يومياً',
+ b12:ch?'حسب العمر وشدة النقص':'1000 مكجم يومياً بالفم، أو حقن حسب الشدة',
+ zn:ch?`0.5–1 مجم/كجم عنصر زنك يومياً (لا تتجاوز الحد الأعلى للعمر)`:'15–30 مجم يومياً (نقص مثبت 25–50)',
+ om:ch?'100–250 مجم EPA+DHA يومياً':'1000 مجم EPA+DHA يومياً (ثلاثي الجليسريد المرتفع 2–4 جم)',
+ lt4:ch?'حسب الوزن والعمر بمعرفة غدد أطفال':`حوالي ${Math.round(1.6*w/25)*25} مكجم للقصور الصريح (ابدأ 25–50 لكبار السن والقلب)`};
+ if(d.id=='met'&&a<18)return '500 مجم مرتين مع الأكل، تزاد حتى 2000 مجم/يوم';
+ return t[d.id]??d.dose}
+function drugList(p,r){
+ const rows=DRUGS.map(d=>{const no=[],w=[];d.check(p,r,no,w);return {d,no,w}}).filter(x=>x.d.goal=='any'||x.d.goal==r.goal).sort((a,b)=>!!a.no.length-!!b.no.length);
+ $('drugs').innerHTML=rows.map(({d,no,w})=>`<div class="drug ${no.length?'no':''}"><label><input type="checkbox" ${no.length?'disabled':''} data-id="${d.id}" onchange="pick(this)"><b>${d.name}</b> <span class="tag ${no.length?'t-no':w.length?'t-warn':'t-ok'}">${no.length?'غير مناسب':w.length?'مناسب بحذر':'مناسب مبدئياً'}</span></label>
+ <div>${d.brands}</div>${no.length?`<div style="color:#8f1f1f">السبب: ${no.join('، ')}</div>`:`<div><b>الجرعة:</b> ${doseFor(d,p)}</div><div><b>المدة:</b> ${d.dur}</div><div>${d.info}</div>${w.length?`<div class="alert">${w.join(' · ')}</div>`:''}`}</div>`).join('')+'<div class="alert red">ممنوع: الكورتيزون "للتسمين" (Dexamethasone, Phenadone, Hostacortin)، خلطات التخسيس غير المسجلة (قد تحتوي سيبوترامين).</div>';
+}
+function pick(el){const d=DRUGS.find(x=>x.id==el.dataset.id);if(el.checked){addRow(d.id,`${d.name} — ${d.brands.split(',')[0]}`,doseFor(d,P),d.dur)}else document.querySelector(`#rxBody tr[data-id="${d.id}"]`)?.remove();
+ const on=[...document.querySelectorAll('#drugs input:checked')].map(e=>e.dataset.id);$('multi').hidden=on.filter(i=>['orl','lir','sem','tir','nb'].includes(i)).length<2&&!(on.includes('cyp')&&on.includes('piz'))}
+function addRow(id,n,dose,dur){const b=$('rxBody');if(!b)return;const tr=document.createElement('tr');if(typeof id=='string')tr.dataset.id=id;tr.innerHTML=`<td contenteditable>${n||'اسم الدواء'}</td><td contenteditable>${dose||'الجرعة'}</td><td contenteditable>${dur||'المدة'}</td><td class="noprint"><button onclick="this.closest('tr').remove()">✕</button></td>`;b.appendChild(tr)}
+function rxSheet(p,r){return header(p,r,'روشتة العلاج')+`<div class="alert red noprint" id="multi" hidden>اخترت أكثر من دواء من نفس الفئة العلاجية. لا تجمع بين محفزات GLP-1، وراجع أي جمع آخر.</div><h2>℞</h2><table><thead><tr><th>الدواء</th><th>الجرعة وطريقة الاستعمال</th><th style="width:22%">المدة</th><th class="noprint"></th></tr></thead><tbody id="rxBody"></tbody></table>
+<h3>تعليمات</h3><div contenteditable><ul><li>العلاج مكمل للنظام الغذائي والنشاط وليس بديلاً عنهما.</li><li>توقف وتواصل مع الطبيب عند ألم بطن شديد، قيء مستمر، اصفرار، خفقان، تغير بالمزاج أو حساسية.</li><li>أبلغ الطبيب عند حدوث حمل.</li></ul><p>موعد المتابعة: ............</p></div><div class="sign"><span>توقيع الطبيب: ....................</span><span>الختم</span></div>`}
+function labsSheet(p,r){const c=p.c,L=[['صورة دم CBC','فقر دم'],['سكر صائم + HbA1c','حالة السكر'],['TSH (وFT4 عند اللزوم)','الغدة الدرقية'],['دهون كاملة','خطر القلب'],['ALT, AST','الكبد'],['كرياتينين + eGFR','الكلى'],['25-OH Vitamin D','نقص فيتامين د']];
+ if(r.goal=='lose')L.push(['حمض اليوريك','أيض'],['سونار بطن','دهون كبد / مرارة']);
+ if(r.goal=='gain')L.push(['Ferritin, B12, Folate','نقص مغذيات'],['Anti-tTG IgA + Total IgA','سيلياك'],['ESR, CRP','التهاب / مرض مزمن'],['تحليل بول وبراز','طفيليات / عدوى'],['ألبومين، Ca, P, Mg, Na, K','حالة التغذية']);
+ if(c.pcos)L.push(['هرمونات تكيس (Testosterone, Prolactin, LH/FSH) + سونار حوض','PCOS']);
+ if(c.predm||c.pcos)L.push(['إنسولين صائم (HOMA-IR)','مقاومة الإنسولين']);
+ if(c.htn||c.cvd||c.hf||c.htnU||p.age>=40)L.push(['رسم قلب ECG','قبل العلاج']);
+ if(c.panc||c.gall)L.push(['Amylase, Lipase + سونار','قبل GLP-1']);
+ if(c.bari)L.push(['Ferritin, B12, Folate, Ca, PTH, Zinc, Copper, B1','بعد الجراحة']);
+ if(c.warf)L.push(['INR','تداخلات']);if(c.dm)L.push(['قاع عين + زلال البول (UACR)','مضاعفات']);if(c.ckd)L.push(['K, P, Ca, UACR','الكلى']);
+ if(p.sex=='f'&&p.age>=12&&p.age<=50&&r.goal=='lose')L.push(['اختبار حمل','قبل أي دواء']);
+ if(p.f.worm)L.push(['تحليل براز بعد العلاج','متابعة الطفيليات']);if(p.f.hp||p.f.dys)L.push(['H. pylori (مستضد بالبراز أو اختبار النفس)','عسر هضم']);if(p.f.anemia||p.f.iron)L.push(['Ferritin, Iron, TIBC','أنيميا']);if(p.f.uric)L.push(['حمض اليوريك','متابعة']);
+ return header(p,r,'التحاليل والمتابعة')+`<div contenteditable><table><tr><th>التحليل / الفحص</th><th>السبب</th><th>النتيجة</th></tr>${L.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td></td></tr>`).join('')}</table>
+${planTable(p,r)}<h3>جدول المتابعة</h3><table><tr><th>الموعد</th><th>المطلوب</th></tr><tr><td>كل 2–4 أسابيع</td><td>وزن، وسط، ضغط، نبض، الالتزام والأعراض الجانبية</td></tr><tr><td>بعد 3 أشهر</td><td>تقييم الاستجابة (5% على الأقل مع أدوية التخسيس)، HbA1c والتحاليل غير الطبيعية</td></tr><tr><td>بعد 6 أشهر ثم سنوياً</td><td>إعادة التحاليل الأساسية وفيتامين د وB12</td></tr></table></div>`}
+function planTable(p,r){if(!r.weeks)return '';const sign=r.goal=='lose'?-1:1,n=Math.min(12,Math.ceil(r.weeks/4.345));let rows='';
+ for(let i=1;i<=n;i++){let w=p.wt+sign*r.rate*4.345*i;w=sign<0?Math.max(w,r.target):Math.min(w,r.target);rows+=`<tr><td>شهر ${i}</td><td>${w.toFixed(1)} كجم</td><td></td></tr>`}
+ return `<h3>خطة الوزن الشهرية (تقديرية، والنزول الفعلي يتباطأ غالباً)</h3><table><tr><th>الشهر</th><th>الوزن المتوقع</th><th>الوزن الفعلي</th></tr>${rows}</table>`}
+/* ترشيح مبدئي يعتمده الطبيب */
+function recommend(p,r){
+ const c=p.c,ok=id=>{const d=DRUGS.find(x=>x.id==id),no=[],w=[];d.check(p,r,no,w);return !no.length};
+ if(c.ed||c.preg||c.lact)return {ids:[],why:'لا ترشيح دوائي مع الحمل أو الرضاعة أو اضطراب الأكل.'};
+ const add=[],notes_=[];
+ if(!r.child&&(c.predm||c.pcos||c.dm)&&ok('met')&&p.egfr!=null){add.push('met')}
+ else if(!r.child&&(c.predm||c.pcos||c.dm))notes_.push('أدخل eGFR ليُرشَّح Metformin، أو راجع علاج السكر الحالي.');
+ if(c.lipid)notes_.push('اضطراب الدهون: علاجه الأساسي (مثل الستاتين) يحدده الطبيب وغير مدرج بالتطبيق، وOmega-3 إضافة اختيارية.');
+ if(c.htn||c.htnU)notes_.push('الضغط: راجع علاجه الحالي.');
+ const out=(ids,why)=>({ids:[...ids,...add],why:[why,...notes_].join(' ')});
+ if(r.goal=='lose'){
+  if(r.child)return out([],'أقل من 18 سنة: لا ترشيح تلقائي، والقرار لك من القائمة.');
+  const strong=r.bmi>=35||c.dm||r.want>=0.75;
+  const order=strong?['tir','sem','lir','nb','orl']:['sem','lir','orl','nb','tir'];
+  const risky={tir:c.panc||c.gall||c.gio,sem:c.panc||c.gall||c.gio,lir:c.panc||c.gall||c.gio,nb:c.psych||c.glauc||c.cvd||c.liver||c.ckd||p.age>65,orl:c.ckd||c.cyclo||c.warf};
+  const id=order.find(i=>ok(i)&&!risky[i]);
+  if(!id)return out([],'لا يوجد دواء تخسيس مناسب للترشيح (BMI أقل من المعيار أو توجد موانع/محاذير). الخطة: النظام الغذائي والنشاط، وراجع القائمة.');
+  return out([id],`BMI ${r.bmi.toFixed(1)}${c.dm?'، مع سكر':''}، والمعدل المطلوب ${r.want} كجم أسبوعياً، مع استبعاد ما له موانع أو محاذير مهمة.`);
+ }
+ if(r.goal=='gain'){
+  if(!r.child&&r.bmi<16)return out([],'نحافة شديدة: خطة إعادة التغذية بمعرفتك أولاً.');
+  return out([...(ok('ons')?['ons']:[]),...(p.workup&&!r.child&&r.bmi<18.5&&p.age<65&&ok('cyp')?['cyp']:[])],'المكمل الغذائي هو الخط الأول. فاتح الشهية يُضاف من القائمة بعد استبعاد الأسباب المرضية.');
+ }
+ return out([],'برنامج تثبيت: لا ترشيح دوائي.');
+}
+function build(){
+ const p=read();if(!(p.age>=2&&p.age<=100&&p.ht>=60&&p.ht<=230&&p.wt>=10&&p.wt<=350)){$('summary').innerHTML='<div class="alert red">أدخل سناً وطولاً ووزناً صحيحاً (السن من سنتين).</div>';return}
+ if(!p.none&&!Object.keys(p.c).length){$('summary').innerHTML='<div class="alert red">حدد الأمراض أو الأدوية الحالية، أو علّم على «لا توجد أمراض مزمنة ولا أدوية حالية».</div>';return}
+ if(!p.date)p.date=today();P=p;const r=calc(p);
+ const diff=r.goal=='lose'?p.wt-r.ideal[1]:r.goal=='gain'?r.ideal[0]-p.wt:0;
+ const k=(t,v)=>`<div class="kpi">${t}<b>${v}</b></div>`;
+ $('summary').innerHTML=`<div class="card"><h2>تقييم الحالة</h2><div class="grid">${k('BMI',r.bmi.toFixed(1))}${k('التصنيف',r.cat)}${k('BMR',Math.round(r.bmr))}${k('الاحتياج اليومي',Math.round(r.tdee))}${k('سعرات البرنامج',r.kcal)}${k('بروتين (جم)',r.protein)}${r.child?'':k('الوزن الصحي',r.ideal.map(Math.round).join(' – '))}${!r.child&&diff>0?k('أول هدف (3–6 أشهر)',r.goal=='lose'?(p.wt*0.05).toFixed(1)+' – '+(p.wt*0.1).toFixed(1)+' كجم':Math.min(diff,6).toFixed(1)+' كجم'):''}${r.rate?k('المعدل المتوقع',r.rate.toFixed(2)+' كجم/أسبوع'):''}${r.weeks?k('الوصول إلى '+r.target+' كجم','≈ '+r.weeks+' أسبوع'):''}${p.waist?k('وسط/طول',(p.waist/p.ht).toFixed(2)):''}</div>${r.al.map(a=>`<div class="alert ${a[0]}">${a[1]}</div>`).join('')}<p><button class="pri" onclick="show('drugs')">التالي: اختيار العلاج</button> <button onclick="show('diet')">عرض النظام الغذائي</button></p></div>`;
+ $('diet').innerHTML=dietSheet(p,r);$('rx').innerHTML=rxSheet(p,r);$('labs').innerHTML=labsSheet(p,r);drugList(p,r);
+ const rec=recommend(p,r);
+ const extra=[];if(p.f.worm&&/دبوسي|[اإ]سكارس|[اإ]نكلستوما/.test(p.notes))extra.push('alb');if(p.f.dys)extra.push('enz');if(p.f.iron)extra.push('iron');if(p.f.vitd)extra.push('vitd');if(p.f.b12)extra.push('b12');
+ if(!p.c.preg&&!p.c.lact&&!p.c.ed)extra.forEach(id=>{const el=document.querySelector(`#drugs input[data-id="${id}"]`);if(el&&!el.disabled&&!rec.ids.includes(id)){el.checked=true;pick(el)}});
+ rec.ids.forEach(id=>{const el=document.querySelector(`#drugs input[data-id="${id}"]`);if(el){el.checked=true;pick(el)}});
+ const names=rec.ids.map(id=>{const d=DRUGS.find(x=>x.id==id);return `<b>${d.name}</b> (${d.brands.split(',')[0]})<br>الجرعة: ${doseFor(d,p)}<br>المدة: ${d.dur}`}).join('<br>');
+ const box=`<div class="alert"><b>العلاج المرشح للحالة:</b><br>${names||'لا يوجد'}<br>${rec.why}${names?'<br>أضيف للروشتة. راجعه واعتمده أو ألغِ العلامة واختر غيره.':''}</div>`;
+ const found=Object.keys(p.f).map(k=>FIND[k][0]);
+ const fbox=p.notes?`<div class="alert"><b>ما تعرّف عليه التطبيق من الملاحظات:</b> ${found.join('، ')||'لا شيء'}.${p.f.worm?' راجع علاج الديدان حسب نوعها في «اختيار العلاج».':''}${p.f.hp?' جرثومة المعدة: العلاج (عادة رباعي 10–14 يوماً) تكتبه أنت في الروشتة.':''}<br>أي شيء غير مذكور هنا لم يُحسب، فراعه يدوياً.</div>`:'';
+ $('drugs').insertAdjacentHTML('afterbegin',box+fbox);$('summary').querySelector('.card').insertAdjacentHTML('beforeend',fbox);$('summary').querySelector('.card').insertAdjacentHTML('beforeend',box);
+}
+function reset(){P=null;$('summary').innerHTML='';['diet','rx','labs','drugs'].forEach(i=>$(i).innerHTML='أنشئ البرنامج أولاً.')}
+$('t-patient').addEventListener('input',e=>{if(e.target.closest('.card')&&(FIELDS.includes(e.target.id)||e.target.closest('#conds')||e.target.id=='none'||e.target.id=='workup')&&P)reset()});
+function newP(){FIELDS.forEach(f=>{if(!['sex','act','goal','rate'].includes(f))$(f).value=''});$('date').value=today();document.querySelectorAll('#conds input').forEach(e=>e.checked=false);$('none').checked=false;$('workup').checked=false;reset()}
+function saveP(){const p=read();if(!p.name){alert('اكتب اسم الحالة');return}const all=store.get('nc_patients',[]);all.unshift(p);if(!store.set('nc_patients',all))alert('تعذر الحفظ في هذا المتصفح');list()}
+function list(){const all=store.get('nc_patients',[]);$('saved').innerHTML=all.map((p,i)=>`<button onclick="load(${i})">${esc(p.name)} — ${esc(p.date)} — ${esc(p.wt)} كجم</button> `).join('')||'لا توجد حالات.'}
+function load(i){const p=store.get('nc_patients',[])[i];newP();FIELDS.forEach(f=>$(f).value=p[f]??(f=='rate'?'0.5':''));document.querySelectorAll('#conds input').forEach(e=>e.checked=!!p.c[e.value]);$('none').checked=!!p.none;$('workup').checked=!!p.workup;build()}
+function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(store.get('nc_patients',[]))],{type:'application/json'}));a.download='patients-backup.json';a.click()}
+function restore(el){const f=el.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!Array.isArray(d)||!d.every(p=>p&&p.c))throw 0;store.set('nc_patients',d.concat(store.get('nc_patients',[])));list()}catch(e){alert('ملف غير صالح')}})}
+list();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{document.querySelector('header.app small').textContent+=' — جاهز للعمل بدون إنترنت'}).catch(()=>{});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+</script>
+</body></html>
